@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tazuna-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTazuna",
+  "ontologySha256": "b7f3087e6ec6251effec6570789707ec701ead7c3c2f881ab7895a63f1aeca7a",
+  "ontologyMetadataSha256": "68ffbc762844c0d3916cf6418b588d38d9242d00e58d841b41ee5bad4ac828f4",
+  "sdkTreeSha256": "a7ab6ae0f0da212679f4abebfdc810242322042a3772d8c02541701cebe7f88f",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "06776ef7fc817c95c90cae63e1903d97533a7fedf7e968c64521d34f05361350"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e461705dd05d200f5f192d4b7eb36c749da22408927ab9d19369915a76f4740e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f295f32a5e0c5f56543cb50ab156e58b75e53dc63c8d6fc686b1523f3e5f98e9"
+    },
+    {
+      "path": "sdk/ontology/actions/captureShouwa.ts",
+      "sha256": "0d29296bf52b8e368bc87059a5781ab4dacddf0dff19de2388ae30f1e87ddf3e"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchSuishin.ts",
+      "sha256": "fb441747bb41d3ed8dc98d01edcdcc2f59f7183e2e234207bc60354502c04bbf"
+    },
+    {
+      "path": "sdk/ontology/actions/executeJishuTenkan.ts",
+      "sha256": "612a1699f6aefd6123c1cc4bd795992708220e3de04b73270a00839007e2a6e1"
+    },
+    {
+      "path": "sdk/ontology/actions/openSenshitsu.ts",
+      "sha256": "d794cafc3221c10b16314bcfcb29f2c77b4fa5311acdd8b8274964890197d182"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKikotsu.ts",
+      "sha256": "9ec7cf6582112a03788fbca8c1bd1480fd2de3d4fbc7bc33f83b3d3aa3194956"
+    },
+    {
+      "path": "sdk/ontology/actions/trainSeisaku.ts",
+      "sha256": "d8ec66e1830de6c896235291c5a00bb51f7eb829b186821ca78c6c6dc5300de0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "06f9a2108a3fe40daa184fdfe30b02fa6150fe9e34976efa5d7d097568e1f86c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "47421e7d7856eea2834c546f974f53e926141febc797a4a5cd83bd0db77b71b4"
+    },
+    {
+      "path": "sdk/ontology/objects/JishuTenkan.ts",
+      "sha256": "2ba9f3e7347435b18a4bce8f2e8c7b8eacbdfa89a6cbee4ba1a967a3b3561422"
+    },
+    {
+      "path": "sdk/ontology/objects/Kikotsu.ts",
+      "sha256": "6054a4c92db459eaf0bcf4e417d741ff40fee9ad69dbcc57d7dbf78e0e6cd286"
+    },
+    {
+      "path": "sdk/ontology/objects/Seisaku.ts",
+      "sha256": "8244fabdb04ad0293433c79870c174c003a114dc16da74721157f6fa24226444"
+    },
+    {
+      "path": "sdk/ontology/objects/Senshitsu.ts",
+      "sha256": "a696ee57b250c3b8cfac2b074712181bb938f0b009342df81b1376f057110451"
+    },
+    {
+      "path": "sdk/ontology/objects/Shouwa.ts",
+      "sha256": "4d046e3c185b3f0f4b9cec9bb8c26b4998213b8699d670bdef2fa6e52f2f118d"
+    },
+    {
+      "path": "sdk/ontology/objects/Suishin.ts",
+      "sha256": "31b324aee92e93f8909e30cfbfb4509c7f0b885e890b1964bb091abc3c234768"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
