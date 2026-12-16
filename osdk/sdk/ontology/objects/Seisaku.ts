@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Shouwa } from './Shouwa.js';
-import type { JishuTenkan } from './JishuTenkan.js';
+import type { Suishin } from './Suishin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,46 @@ import type {
 
 export namespace Seisaku {
   export type PropertyKeys =
-    | 'algorithmFamily'
+    | 'canonicalTargetId'
+    | 'captureTimestamp'
+    | 'consentBound'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'episodeCode'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeployable'
-    | 'trainedAt'
-    | 'trainingEpochs'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceSessionId'
+    | 'trajectoryLength'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validationLoss';
+    | 'validationDigest';
 
   export interface Links {
-    readonly policies: Shouwa.ObjectSet;
-    readonly policy: $SingleLinkAccessor<JishuTenkan>;
+    readonly demonstrationEpisodes: Shouwa.ObjectSet;
+    readonly trainedPolicy: $SingleLinkAccessor<Suishin>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlgorithmFamily'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly algorithmFamily: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CaptureTimestamp'
+     */
+    readonly captureTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentBound'
+     */
+    readonly consentBound: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +79,12 @@ export namespace Seisaku {
     /**
      *   property status: active
      *
+     *   display name: 'EpisodeCode'
+     */
+    readonly episodeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,21 +97,27 @@ export namespace Seisaku {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDeployable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrainedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trainedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrainingEpochs'
+     *   display name: 'SourceSessionId'
      */
-    readonly trainingEpochs: $PropType['integer'] | undefined;
+    readonly sourceSessionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrajectoryLength'
+     */
+    readonly trajectoryLength: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +130,6 @@ export namespace Seisaku {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationLoss'
-     */
-    readonly validationLoss: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,8 +160,8 @@ export interface Seisaku extends $ObjectTypeDefinition {
     strictProps: Seisaku.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Seisaku';
-    description: 'A learned imitation/behavior-cloning policy produced by federated training over demonstration records.';
-    displayName: 'Policy Artifact';
+    description: 'A consent-bound trajectory recording captured from teleoperation, used as training data for policy learning.';
+    displayName: 'Demonstration Episode';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +169,14 @@ export interface Seisaku extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      policies: $ObjectMetadata.Link<Shouwa, true>;
-      policy: $ObjectMetadata.Link<JishuTenkan, false>;
+      demonstrationEpisodes: $ObjectMetadata.Link<Shouwa, true>;
+      trainedPolicy: $ObjectMetadata.Link<Suishin, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,21 @@ export interface Seisaku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AlgorithmFamily'
+       *   display name: 'CanonicalTargetId'
        */
-      algorithmFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CaptureTimestamp'
+       */
+      captureTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentBound'
+       */
+      consentBound: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +221,12 @@ export interface Seisaku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EpisodeCode'
+       */
+      episodeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,21 +239,27 @@ export interface Seisaku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployable'
+       *   display name: 'OntologyVerificationState'
        */
-      isDeployable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrainedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      trainedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrainingEpochs'
+       *   display name: 'SourceSessionId'
        */
-      trainingEpochs: $PropertyDef<'integer', 'nullable', 'single'>;
+      sourceSessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrajectoryLength'
+       */
+      trajectoryLength: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +272,6 @@ export interface Seisaku extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationLoss'
-       */
-      validationLoss: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.Seisaku';
     status: 'ACTIVE';

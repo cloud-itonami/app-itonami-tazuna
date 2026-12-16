@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKikotsu {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capabilityTier: {
-      displayName: 'CapabilityTier';
+    autonomyLevel: {
+      displayName: 'AutonomyLevel';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,26 +53,38 @@ export namespace registerKikotsu {
       nullable: false;
       type: 'string';
     };
-    isOperational: {
-      displayName: 'IsOperational';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastHeartbeat: {
-      displayName: 'LastHeartbeat';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    modelCode: {
-      displayName: 'ModelCode';
+    hardwareDescriptor: {
+      displayName: 'HardwareDescriptor';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    serialNumber: {
-      displayName: 'SerialNumber';
+    lastTelemetryAt: {
+      displayName: 'LastTelemetryAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operationalStatus: {
+      displayName: 'OperationalStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    unitCode: {
+      displayName: 'UnitCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +104,12 @@ export namespace registerKikotsu {
   };
 
   /**
-   * Register a new robotic body into the fleet registry with model, serial, and capability metadata.
+   * Register a new robot unit into the fleet with hardware descriptor and initial operational status.
    */
   export interface Params {
-    readonly capabilityTier: ActionParam.PrimitiveType<'string'>;
+    readonly autonomyLevel?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +121,17 @@ export namespace registerKikotsu {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hardwareDescriptor: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastTelemetryAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly modelCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly serialNumber: ActionParam.PrimitiveType<'string'>;
+    readonly operationalStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unitCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerKikotsu {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new robotic body into the fleet registry with model, serial, and capability metadata.
+     * Register a new robot unit into the fleet with hardware descriptor and initial operational status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKikotsu.Params,
@@ -132,30 +156,33 @@ export namespace registerKikotsu {
 }
 
 /**
- * Register a new robotic body into the fleet registry with model, serial, and capability metadata.
+ * Register a new robot unit into the fleet with hardware descriptor and initial operational status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} capabilityTier
+ * @param {ActionParam.PrimitiveType<"integer">} [autonomyLevel]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
- * @param {ActionParam.PrimitiveType<"string">} modelCode
- * @param {ActionParam.PrimitiveType<"string">} serialNumber
+ * @param {ActionParam.PrimitiveType<"string">} hardwareDescriptor
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastTelemetryAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} operationalStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} unitCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerKikotsu extends ActionDefinition<registerKikotsu.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKikotsu';
-    description: 'Register a new robotic body into the fleet registry with model, serial, and capability metadata.';
-    displayName: 'Register Robot';
+    description: 'Register a new robot unit into the fleet with hardware descriptor and initial operational status.';
+    displayName: 'Register Robot Unit';
     modifiedEntities: {
       Kikotsu: {
         created: true;

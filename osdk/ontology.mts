@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tazuna under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objKikotsu = defineObject({
   apiName: "Kikotsu",
-  displayName: "Robot Descriptor",
-  pluralDisplayName: "Robot Descriptors",
-  description: "A registered robotic body in the fleet, identified by its model and serial, with capability and health metadata.",
+  displayName: "Robot Unit",
+  pluralDisplayName: "Robot Units",
+  description: "A registered physical robot in the fleet, identified by hardware descriptor and operational status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    modelCode: str(),
-    serialNumber: str(),
-    capabilityTier: str(),
-    isOperational: bool(),
-    lastHeartbeat: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    unitCode: str(),
+    hardwareDescriptor: str(),
+    operationalStatus: str(),
+    lastTelemetryAt: ts(),
+    autonomyLevel: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,23 +153,26 @@ export const objKikotsu = defineObject({
 
 export const objSenshitsu = defineObject({
   apiName: "Senshitsu",
-  displayName: "Teleoperation Session",
-  pluralDisplayName: "Teleoperation Sessions",
-  description: "A live remote-control session binding an operator to a robot, with safety-gate state and duration tracking.",
+  displayName: "Mission Record",
+  pluralDisplayName: "Mission Records",
+  description: "A dispatched mission assignment linking a robot unit to a task objective with dispatch authorization.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    operatorId: str(),
-    sessionState: str(),
-    startedAt: ts(),
-    endedAt: ts(),
-    safetyGatePassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    missionCode: str(),
+    objectiveDescription: str(),
+    dispatchTimestamp: ts(),
+    completionTimestamp: ts(),
+    dispatchAuthorized: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,23 +180,26 @@ export const objSenshitsu = defineObject({
 
 export const objShouwa = defineObject({
   apiName: "Shouwa",
-  displayName: "Demonstration Record",
-  pluralDisplayName: "Demonstration Records",
-  description: "A consent-bound trajectory capture from a teleoperation session, used as training data for policy learning.",
+  displayName: "Teleoperation Session",
+  pluralDisplayName: "Teleoperation Sessions",
+  description: "A live or archived teleoperation session where an operator remotely guides a robot through a mission.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sourceSessionId: str(),
-    trajectoryLength: int(),
-    consentGranted: bool(),
-    capturedAt: ts(),
-    qualityScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sessionCode: str(),
+    operatorSignature: str(),
+    sessionStartedAt: ts(),
+    sessionEndedAt: ts(),
+    safetyInterlockActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,47 +207,26 @@ export const objShouwa = defineObject({
 
 export const objSeisaku = defineObject({
   apiName: "Seisaku",
-  displayName: "Policy Artifact",
-  pluralDisplayName: "Policy Artifacts",
-  description: "A learned imitation/behavior-cloning policy produced by federated training over demonstration records.",
+  displayName: "Demonstration Episode",
+  pluralDisplayName: "Demonstration Episodes",
+  description: "A consent-bound trajectory recording captured from teleoperation, used as training data for policy learning.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    algorithmFamily: str(),
-    trainingEpochs: int(),
-    validationLoss: dbl(),
-    isDeployable: bool(),
-    trainedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objJishuTenkan = defineObject({
-  apiName: "JishuTenkan",
-  displayName: "Autonomy Handoff",
-  pluralDisplayName: "Autonomy Handoffs",
-  description: "A supervised transition event from teleoperation to autonomous operation, gated by policy readiness and safety checks.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    policyId: str(),
-    robotId: str(),
-    handoffState: str(),
-    supervisorSignature: str(),
-    executedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    episodeCode: str(),
+    consentBound: bool(),
+    trajectoryLength: int(),
+    captureTimestamp: ts(),
+    sourceSessionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,64 +234,117 @@ export const objJishuTenkan = defineObject({
 
 export const objSuishin = defineObject({
   apiName: "Suishin",
-  displayName: "Mission Dispatch",
-  pluralDisplayName: "Mission Dispatchs",
-  description: "A dispatched mission assignment linking a robot to a task objective with priority and deadline constraints.",
+  displayName: "Policy Artifact",
+  pluralDisplayName: "Policy Artifacts",
+  description: "A trained imitation-learning policy artifact derived from demonstration episodes, ready for supervised autonomy hand-off.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    missionType: str(),
-    priority: int(),
-    deadline: ts(),
-    isDispatched: bool(),
-    dispatchedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    policyCode: str(),
+    trainingEpochs: int(),
+    validationScore: dbl(),
+    trainedAt: ts(),
+    readyForHandoff: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkKikotsuOperatedBy = defineLink({
-  apiName: "kikotsuOperatedBy",
+export const objJishuTenkan = defineObject({
+  apiName: "JishuTenkan",
+  displayName: "Autonomy Handoff Record",
+  pluralDisplayName: "Autonomy Handoff Records",
+  description: "A governed record of supervised autonomy transition from teleoperation to learned policy execution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    handoffCode: str(),
+    handoffTimestamp: ts(),
+    supervisedBy: str(),
+    handoffSuccessful: bool(),
+    postHandoffStability: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkAssignedToUnit = defineLink({
+  apiName: "assignedToUnit",
   one: {
     object: objSenshitsu,
     metadata: {
-      apiName: "sessions",
-      displayName: "sessions",
-      pluralDisplayName: "sessions",
+      apiName: "assignedMissions",
+      displayName: "assignedMissions",
+      pluralDisplayName: "assignedMissions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKikotsu,
     metadata: {
-      apiName: "robot",
-      displayName: "robot",
-      pluralDisplayName: "robot",
+      apiName: "assignedUnit",
+      displayName: "assignedUnit",
+      pluralDisplayName: "assignedUnit",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkShouwaDerivedFrom = defineLink({
-  apiName: "shouwaDerivedFrom",
+export const linkOperatedBySession = defineLink({
+  apiName: "operatedBySession",
   one: {
-    object: objShouwa,
+    object: objKikotsu,
     metadata: {
-      apiName: "demonstrations",
-      displayName: "demonstrations",
-      pluralDisplayName: "demonstrations",
+      apiName: "teleopSessions",
+      displayName: "teleopSessions",
+      pluralDisplayName: "teleopSessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSenshitsu,
+    object: objShouwa,
+    metadata: {
+      apiName: "operatedUnit",
+      displayName: "operatedUnit",
+      pluralDisplayName: "operatedUnit",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCapturedFromSession = defineLink({
+  apiName: "capturedFromSession",
+  one: {
+    object: objSeisaku,
+    metadata: {
+      apiName: "demonstrationEpisodes",
+      displayName: "demonstrationEpisodes",
+      pluralDisplayName: "demonstrationEpisodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShouwa,
     metadata: {
       apiName: "sourceSession",
       displayName: "sourceSession",
@@ -270,86 +355,109 @@ export const linkShouwaDerivedFrom = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSeisakuTrainedOn = defineLink({
-  apiName: "seisakuTrainedOn",
-  one: {
-    object: objSeisaku,
-    metadata: {
-      apiName: "policies",
-      displayName: "policies",
-      pluralDisplayName: "policies",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objShouwa,
-    metadata: {
-      apiName: "demonstration",
-      displayName: "demonstration",
-      pluralDisplayName: "demonstration",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkJishuTenkanEngages = defineLink({
-  apiName: "jishuTenkanEngages",
-  one: {
-    object: objJishuTenkan,
-    metadata: {
-      apiName: "handoffs",
-      displayName: "handoffs",
-      pluralDisplayName: "handoffs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSeisaku,
-    metadata: {
-      apiName: "policy",
-      displayName: "policy",
-      pluralDisplayName: "policy",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSuishinAssignedTo = defineLink({
-  apiName: "suishinAssignedTo",
+export const linkTrainedFromEpisodes = defineLink({
+  apiName: "trainedFromEpisodes",
   one: {
     object: objSuishin,
     metadata: {
-      apiName: "missions",
-      displayName: "missions",
-      pluralDisplayName: "missions",
+      apiName: "sourceEpisodes",
+      displayName: "sourceEpisodes",
+      pluralDisplayName: "sourceEpisodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeisaku,
+    metadata: {
+      apiName: "trainedPolicy",
+      displayName: "trainedPolicy",
+      pluralDisplayName: "trainedPolicy",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkHandoffForUnit = defineLink({
+  apiName: "handoffForUnit",
+  one: {
+    object: objJishuTenkan,
+    metadata: {
+      apiName: "handoffRecords",
+      displayName: "handoffRecords",
+      pluralDisplayName: "handoffRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKikotsu,
     metadata: {
-      apiName: "robotRef5",
-      displayName: "robotRef5",
-      pluralDisplayName: "robotRef5",
+      apiName: "handoffUnit",
+      displayName: "handoffUnit",
+      pluralDisplayName: "handoffUnit",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tazunaFleetTeleopToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tazunaFleetTeleopGovernedRecords",
+      displayName: "tazunaFleetTeleopGovernedRecords",
+      pluralDisplayName: "tazunaFleetTeleopGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKikotsu,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tazunaFleetTeleopToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tazunaFleetTeleopDomainItems",
+      displayName: "tazunaFleetTeleopDomainItems",
+      pluralDisplayName: "tazunaFleetTeleopDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKikotsu,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterKikotsu = defineCreateObjectAction({
   objectType: objKikotsu,
   apiName: "register-kikotsu",
-  displayName: "Register Robot",
-  description: "Register a new robotic body into the fleet registry with model, serial, and capability metadata.",
+  displayName: "Register Robot Unit",
+  description: "Register a new robot unit into the fleet with hardware descriptor and initial operational status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    modelCode: reqStr(),
-    serialNumber: reqStr(),
-    capabilityTier: reqStr(),
+    unitCode: reqStr(),
+    hardwareDescriptor: reqStr(),
+    operationalStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,17 +466,17 @@ export const actionRegisterKikotsu = defineCreateObjectAction({
   },
 });
 
-export const actionOpenSenshitsu = defineCreateObjectAction({
+export const actionDispatchSuishinMission = defineCreateObjectAction({
   objectType: objSenshitsu,
-  apiName: "open-senshitsu",
-  displayName: "Open Teleoperation Session",
-  description: "Initiate a teleoperation session binding an operator to a robot, passing the safety gate check.",
+  apiName: "dispatch-suishin-mission",
+  displayName: "Dispatch Mission",
+  description: "Dispatch a mission to a registered robot unit with operator authorization and objective specification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    operatorId: reqStr(),
-    sessionState: reqStr(),
-    startedAt: reqTs(),
+    missionCode: reqStr(),
+    objectiveDescription: reqStr(),
+    dispatchTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,17 +485,17 @@ export const actionOpenSenshitsu = defineCreateObjectAction({
   },
 });
 
-export const actionCaptureShouwa = defineCreateObjectAction({
+export const actionOpenShouwaSession = defineCreateObjectAction({
   objectType: objShouwa,
-  apiName: "capture-shouwa",
-  displayName: "Capture Demonstration",
-  description: "Record a consent-bound demonstration trajectory from an active teleoperation session.",
+  apiName: "open-shouwa-session",
+  displayName: "Open Teleoperation Session",
+  description: "Open a new teleoperation session binding an operator signature to a robot unit for remote guidance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceSessionId: reqStr(),
-    trajectoryLength: reqInt(),
-    consentGranted: reqBool(),
+    sessionCode: reqStr(),
+    operatorSignature: reqStr(),
+    sessionStartedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,17 +504,36 @@ export const actionCaptureShouwa = defineCreateObjectAction({
   },
 });
 
-export const actionTrainSeisaku = defineCreateObjectAction({
+export const actionCaptureSeisakuEpisode = defineCreateObjectAction({
   objectType: objSeisaku,
-  apiName: "train-seisaku",
-  displayName: "Train Policy Artifact",
-  description: "Launch a federated imitation-learning training run over approved demonstration records.",
+  apiName: "capture-seisaku-episode",
+  displayName: "Capture Demonstration",
+  description: "Capture a consent-bound demonstration episode from an active teleoperation session trajectory.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    algorithmFamily: reqStr(),
+    episodeCode: reqStr(),
+    consentBound: reqBool(),
+    trajectoryLength: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTrainSeisakuPolicy = defineCreateObjectAction({
+  objectType: objSuishin,
+  apiName: "train-seisaku-policy",
+  displayName: "Train Policy Artifact",
+  description: "Initiate imitation-learning training of a policy artifact from collected demonstration episodes.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    policyCode: reqStr(),
     trainingEpochs: reqInt(),
-    validationLoss: reqDbl(),
+    validationScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,32 +546,13 @@ export const actionExecuteJishuTenkan = defineCreateObjectAction({
   objectType: objJishuTenkan,
   apiName: "execute-jishu-tenkan",
   displayName: "Execute Autonomy Handoff",
-  description: "Supervised transition of a robot from teleoperation to autonomous control using a validated policy.",
+  description: "Execute a supervised autonomy handoff transitioning a robot from teleoperation to learned policy execution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    policyId: reqStr(),
-    robotId: reqStr(),
-    handoffState: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDispatchSuishin = defineCreateObjectAction({
-  objectType: objSuishin,
-  apiName: "dispatch-suishin",
-  displayName: "Dispatch Mission",
-  description: "Assign and dispatch a mission to a registered robot with priority and deadline constraints.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    missionType: reqStr(),
-    priority: reqInt(),
-    deadline: reqTs(),
+    handoffCode: reqStr(),
+    handoffTimestamp: reqTs(),
+    supervisedBy: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

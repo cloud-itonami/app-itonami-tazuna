@@ -8,20 +8,14 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace captureShouwa {
+export namespace openShouwaSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedAt: {
-      displayName: 'CapturedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    consentGranted: {
-      displayName: 'ConsentGranted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +47,47 @@ export namespace captureShouwa {
       nullable: false;
       type: 'string';
     };
-    qualityScore: {
-      displayName: 'QualityScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    sourceSessionId: {
-      displayName: 'SourceSessionId';
+    operatorSignature: {
+      displayName: 'OperatorSignature';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    trajectoryLength: {
-      displayName: 'TrajectoryLength';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    safetyInterlockActive: {
+      displayName: 'SafetyInterlockActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    sessionCode: {
+      displayName: 'SessionCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    sessionEndedAt: {
+      displayName: 'SessionEndedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    sessionStartedAt: {
+      displayName: 'SessionStartedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,10 @@ export namespace captureShouwa {
   };
 
   /**
-   * Record a consent-bound demonstration trajectory from an active teleoperation session.
+   * Open a new teleoperation session binding an operator signature to a robot unit for remote guidance.
    */
   export interface Params {
-    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly consentGranted: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +119,19 @@ export namespace captureShouwa {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly qualityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceSessionId: ActionParam.PrimitiveType<'string'>;
+    readonly operatorSignature: ActionParam.PrimitiveType<'string'>;
 
-    readonly trajectoryLength: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly safetyInterlockActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly sessionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly sessionEndedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly sessionStartedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace captureShouwa {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a consent-bound demonstration trajectory from an active teleoperation session.
+     * Open a new teleoperation session binding an operator signature to a robot unit for remote guidance.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: captureShouwa.Params,
+      args: openShouwaSession.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<captureShouwa.Params>,
+      args: ReadonlyArray<openShouwaSession.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record a consent-bound demonstration trajectory from an active teleoperation session.
+ * Open a new teleoperation session binding an operator signature to a robot unit for remote guidance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} consentGranted
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [qualityScore]
- * @param {ActionParam.PrimitiveType<"string">} sourceSessionId
- * @param {ActionParam.PrimitiveType<"integer">} trajectoryLength
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} operatorSignature
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [safetyInterlockActive]
+ * @param {ActionParam.PrimitiveType<"string">} sessionCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [sessionEndedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionStartedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface captureShouwa extends ActionDefinition<captureShouwa.Signatures> {
+export interface openShouwaSession extends ActionDefinition<openShouwaSession.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'captureShouwa';
-    description: 'Record a consent-bound demonstration trajectory from an active teleoperation session.';
-    displayName: 'Capture Demonstration';
+    apiName: 'openShouwaSession';
+    description: 'Open a new teleoperation session binding an operator signature to a robot unit for remote guidance.';
+    displayName: 'Open Teleoperation Session';
     modifiedEntities: {
       Shouwa: {
         created: true;
         modified: false;
       };
     };
-    parameters: captureShouwa.ParamsDefinition;
-    rid: 'ri.action.capture-shouwa';
+    parameters: openShouwaSession.ParamsDefinition;
+    rid: 'ri.action.open-shouwa-session';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'capture-shouwa';
+    unsanitizedApiName: 'open-shouwa-session';
 
-    signatures: captureShouwa.Signatures;
+    signatures: openShouwaSession.Signatures;
   };
-  apiName: 'captureShouwa';
+  apiName: 'openShouwaSession';
   type: 'action';
-  unsanitizedApiName: 'capture-shouwa';
+  unsanitizedApiName: 'open-shouwa-session';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const captureShouwa: captureShouwa = {
-  apiName: 'captureShouwa',
+export const openShouwaSession: openShouwaSession = {
+  apiName: 'openShouwaSession',
   type: 'action',
-  unsanitizedApiName: 'capture-shouwa',
+  unsanitizedApiName: 'open-shouwa-session',
   osdkMetadata: $osdkMetadata,
 };

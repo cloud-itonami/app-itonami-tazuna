@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Kikotsu } from './Kikotsu.js';
+import type { Seisaku } from './Seisaku.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +17,39 @@ import type {
 
 export namespace Suishin {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deadline'
-    | 'dispatchedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDispatched'
-    | 'missionType'
-    | 'priority'
+    | 'ontologyVerificationState'
+    | 'policyCode'
+    | 'readyForHandoff'
+    | 'repositoryAnchorId'
+    | 'trainedAt'
+    | 'trainingEpochs'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'validationScore';
 
   export interface Links {
-    readonly missions: Kikotsu.ObjectSet;
+    readonly sourceEpisodes: Seisaku.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Deadline'
-     */
-    readonly deadline: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +77,39 @@ export namespace Suishin {
     /**
      *   property status: active
      *
-     *   display name: 'IsDispatched'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDispatched: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissionType'
+     *   display name: 'PolicyCode'
      */
-    readonly missionType: $PropType['string'] | undefined;
+    readonly policyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'ReadyForHandoff'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly readyForHandoff: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrainedAt'
+     */
+    readonly trainedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrainingEpochs'
+     */
+    readonly trainingEpochs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +122,12 @@ export namespace Suishin {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationScore'
+     */
+    readonly validationScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +158,8 @@ export interface Suishin extends $ObjectTypeDefinition {
     strictProps: Suishin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Suishin';
-    description: 'A dispatched mission assignment linking a robot to a task objective with priority and deadline constraints.';
-    displayName: 'Mission Dispatch';
+    description: 'A trained imitation-learning policy artifact derived from demonstration episodes, ready for supervised autonomy hand-off.';
+    displayName: 'Policy Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface Suishin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      missions: $ObjectMetadata.Link<Kikotsu, true>;
+      sourceEpisodes: $ObjectMetadata.Link<Seisaku, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +182,15 @@ export interface Suishin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Deadline'
-       */
-      deadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +218,39 @@ export interface Suishin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDispatched'
+       *   display name: 'OntologyVerificationState'
        */
-      isDispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissionType'
+       *   display name: 'PolicyCode'
        */
-      missionType: $PropertyDef<'string', 'nullable', 'single'>;
+      policyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'ReadyForHandoff'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      readyForHandoff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrainedAt'
+       */
+      trainedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrainingEpochs'
+       */
+      trainingEpochs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +263,12 @@ export interface Suishin extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationScore'
+       */
+      validationScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.Suishin';
     status: 'ACTIVE';

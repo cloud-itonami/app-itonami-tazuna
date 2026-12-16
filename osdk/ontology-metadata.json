@@ -1,31 +1,40 @@
 {
   "actionTypes": {
-    "capture-shouwa": {
-      "apiName": "capture-shouwa",
-      "description": "Record a consent-bound demonstration trajectory from an active teleoperation session.",
+    "capture-seisaku-episode": {
+      "apiName": "capture-seisaku-episode",
+      "description": "Capture a consent-bound demonstration episode from an active teleoperation session trajectory.",
       "displayName": "Capture Demonstration",
       "operations": [
         {
-          "objectTypeApiName": "Shouwa",
+          "objectTypeApiName": "Seisaku",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "capturedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "captureTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CapturedAt",
+          "displayName": "CaptureTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "consentGranted": {
+        "consentBound": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ConsentGranted",
+          "displayName": "ConsentBound",
           "required": true,
           "typeClasses": []
         },
@@ -53,6 +62,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "episodeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EpisodeCode",
           "required": true,
           "typeClasses": []
         },
@@ -118,12 +136,21 @@
             }
           }
         },
-        "qualityScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "QualityScore",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -133,7 +160,7 @@
           },
           "description": "",
           "displayName": "SourceSessionId",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "trajectoryLength": {
@@ -164,20 +191,38 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.capture-shouwa",
+      "rid": "ri.action.capture-seisaku-episode",
       "status": "ACTIVE"
     },
-    "dispatch-suishin": {
-      "apiName": "dispatch-suishin",
-      "description": "Assign and dispatch a mission to a registered robot with priority and deadline constraints.",
+    "dispatch-suishin-mission": {
+      "apiName": "dispatch-suishin-mission",
+      "description": "Dispatch a mission to a registered robot unit with operator authorization and objective specification.",
       "displayName": "Dispatch Mission",
       "operations": [
         {
-          "objectTypeApiName": "Suishin",
+          "objectTypeApiName": "Senshitsu",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletionTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,22 +232,22 @@
           "required": true,
           "typeClasses": []
         },
-        "deadline": {
+        "dispatchAuthorized": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "Deadline",
-          "required": true,
+          "displayName": "DispatchAuthorized",
+          "required": false,
           "typeClasses": []
         },
-        "dispatchedAt": {
+        "dispatchTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DispatchedAt",
-          "required": false,
+          "displayName": "DispatchTimestamp",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,31 +330,40 @@
             }
           }
         },
-        "isDispatched": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDispatched",
-          "required": false,
-          "typeClasses": []
-        },
-        "missionType": {
+        "missionCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MissionType",
+          "displayName": "MissionCode",
           "required": true,
           "typeClasses": []
         },
-        "priority": {
+        "objectiveDescription": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Priority",
+          "displayName": "ObjectiveDescription",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -331,12 +385,12 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.dispatch-suishin",
+      "rid": "ri.action.dispatch-suishin-mission",
       "status": "ACTIVE"
     },
     "execute-jishu-tenkan": {
       "apiName": "execute-jishu-tenkan",
-      "description": "Supervised transition of a robot from teleoperation to autonomous control using a validated policy.",
+      "description": "Execute a supervised autonomy handoff transitioning a robot from teleoperation to learned policy execution.",
       "displayName": "Execute Autonomy Handoff",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -370,15 +433,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "executedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExecutedAt",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -443,40 +497,67 @@
             }
           }
         },
-        "handoffState": {
+        "handoffCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HandoffState",
+          "displayName": "HandoffCode",
           "required": true,
           "typeClasses": []
         },
-        "policyId": {
+        "handoffSuccessful": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "PolicyId",
-          "required": true,
-          "typeClasses": []
-        },
-        "robotId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RobotId",
-          "required": true,
-          "typeClasses": []
-        },
-        "supervisorSignature": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SupervisorSignature",
+          "displayName": "HandoffSuccessful",
           "required": false,
+          "typeClasses": []
+        },
+        "handoffTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "HandoffTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postHandoffStability": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PostHandoffStability",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "supervisedBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupervisedBy",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -501,17 +582,26 @@
       "rid": "ri.action.execute-jishu-tenkan",
       "status": "ACTIVE"
     },
-    "open-senshitsu": {
-      "apiName": "open-senshitsu",
-      "description": "Initiate a teleoperation session binding an operator to a robot, passing the safety gate check.",
+    "open-shouwa-session": {
+      "apiName": "open-shouwa-session",
+      "description": "Open a new teleoperation session binding an operator signature to a robot unit for remote guidance.",
       "displayName": "Open Teleoperation Session",
       "operations": [
         {
-          "objectTypeApiName": "Senshitsu",
+          "objectTypeApiName": "Shouwa",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -528,15 +618,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "endedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EndedAt",
-          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -610,39 +691,66 @@
             }
           }
         },
-        "operatorId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperatorId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operatorSignature": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperatorSignature",
           "required": true,
           "typeClasses": []
         },
-        "safetyGatePassed": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "safetyInterlockActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "SafetyGatePassed",
+          "displayName": "SafetyInterlockActive",
           "required": false,
           "typeClasses": []
         },
-        "sessionState": {
+        "sessionCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionState",
+          "displayName": "SessionCode",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "sessionEndedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "SessionEndedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionStartedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SessionStartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -665,13 +773,13 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.open-senshitsu",
+      "rid": "ri.action.open-shouwa-session",
       "status": "ACTIVE"
     },
     "register-kikotsu": {
       "apiName": "register-kikotsu",
-      "description": "Register a new robotic body into the fleet registry with model, serial, and capability metadata.",
-      "displayName": "Register Robot",
+      "description": "Register a new robot unit into the fleet with hardware descriptor and initial operational status.",
+      "displayName": "Register Robot Unit",
       "operations": [
         {
           "objectTypeApiName": "Kikotsu",
@@ -679,13 +787,22 @@
         }
       ],
       "parameters": {
-        "capabilityTier": {
+        "autonomyLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AutonomyLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CapabilityTier",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -777,39 +894,57 @@
             }
           }
         },
-        "isOperational": {
+        "hardwareDescriptor": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsOperational",
-          "required": false,
+          "displayName": "HardwareDescriptor",
+          "required": true,
           "typeClasses": []
         },
-        "lastHeartbeat": {
+        "lastTelemetryAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastHeartbeat",
+          "displayName": "LastTelemetryAt",
           "required": false,
           "typeClasses": []
         },
-        "modelCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModelCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationalStatus",
           "required": true,
           "typeClasses": []
         },
-        "serialNumber": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SerialNumber",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "unitCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UnitCode",
           "required": true,
           "typeClasses": []
         },
@@ -835,24 +970,24 @@
       "rid": "ri.action.register-kikotsu",
       "status": "ACTIVE"
     },
-    "train-seisaku": {
-      "apiName": "train-seisaku",
-      "description": "Launch a federated imitation-learning training run over approved demonstration records.",
+    "train-seisaku-policy": {
+      "apiName": "train-seisaku-policy",
+      "description": "Initiate imitation-learning training of a policy artifact from collected demonstration episodes.",
       "displayName": "Train Policy Artifact",
       "operations": [
         {
-          "objectTypeApiName": "Seisaku",
+          "objectTypeApiName": "Suishin",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "algorithmFamily": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlgorithmFamily",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -944,12 +1079,39 @@
             }
           }
         },
-        "isDeployable": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "readyForHandoff": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDeployable",
+          "displayName": "ReadyForHandoff",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -989,133 +1151,125 @@
           "required": true,
           "typeClasses": []
         },
-        "validationLoss": {
+        "validationScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ValidationLoss",
+          "displayName": "ValidationScore",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.train-seisaku",
+      "rid": "ri.action.train-seisaku-policy",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tazuna under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "JishuTenkan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,11 +1278,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "handoffs",
+          "apiName": "handoffRecords",
           "cardinality": "MANY",
-          "displayName": "handoffs",
-          "linkTypeRid": "ri.JishuTenkan.jishu-tenkan-engages.Seisaku",
-          "objectTypeApiName": "Seisaku",
+          "displayName": "handoffRecords",
+          "linkTypeRid": "ri.JishuTenkan.handoff-for-unit.Kikotsu",
+          "objectTypeApiName": "Kikotsu",
           "status": "ACTIVE"
         }
       ],
@@ -1136,8 +1290,8 @@
         "aliases": [],
         "apiName": "JishuTenkan",
         "datasources": [],
-        "description": "A supervised transition event from teleoperation to autonomous operation, gated by policy readiness and safety checks.",
-        "displayName": "Autonomy Handoff",
+        "description": "A governed record of supervised autonomy transition from teleoperation to learned policy execution.",
+        "displayName": "Autonomy Handoff Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1146,6 +1300,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JishuTenkan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1182,18 +1348,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExecutedAt",
-            "rid": "ri.JishuTenkan.executedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1218,48 +1372,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffState": {
+          "handoffCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HandoffState",
-            "rid": "ri.JishuTenkan.handoffState",
+            "displayName": "HandoffCode",
+            "rid": "ri.JishuTenkan.handoffCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyId": {
+          "handoffSuccessful": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PolicyId",
-            "rid": "ri.JishuTenkan.policyId",
+            "displayName": "HandoffSuccessful",
+            "rid": "ri.JishuTenkan.handoffSuccessful",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "robotId": {
+          "handoffTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "RobotId",
-            "rid": "ri.JishuTenkan.robotId",
+            "displayName": "HandoffTimestamp",
+            "rid": "ri.JishuTenkan.handoffTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supervisorSignature": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SupervisorSignature",
-            "rid": "ri.JishuTenkan.supervisorSignature",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JishuTenkan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postHandoffStability": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PostHandoffStability",
+            "rid": "ri.JishuTenkan.postHandoffStability",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JishuTenkan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supervisedBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SupervisedBy",
+            "rid": "ri.JishuTenkan.supervisedBy",
             "status": {
               "type": "active"
             },
@@ -1300,7 +1490,7 @@
     "Kikotsu": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,21 +1499,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "robot",
+          "apiName": "assignedUnit",
           "cardinality": "ONE",
-          "displayName": "robot",
+          "displayName": "assignedUnit",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Senshitsu.kikotsu-operated-by.Kikotsu",
+          "linkTypeRid": "ri.Senshitsu.assigned-to-unit.Kikotsu",
           "objectTypeApiName": "Senshitsu",
           "status": "ACTIVE"
         },
         {
-          "apiName": "robotRef5",
+          "apiName": "teleopSessions",
+          "cardinality": "MANY",
+          "displayName": "teleopSessions",
+          "linkTypeRid": "ri.Kikotsu.operated-by-session.Shouwa",
+          "objectTypeApiName": "Shouwa",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "handoffUnit",
           "cardinality": "ONE",
-          "displayName": "robotRef5",
+          "displayName": "handoffUnit",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Suishin.suishin-assigned-to.Kikotsu",
-          "objectTypeApiName": "Suishin",
+          "linkTypeRid": "ri.JishuTenkan.handoff-for-unit.Kikotsu",
+          "objectTypeApiName": "JishuTenkan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tazuna-fleet-teleop-to-repository-anchor.Kikotsu",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tazuna-fleet-teleop-to-canonical-parent.Kikotsu",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1331,8 +1547,8 @@
         "aliases": [],
         "apiName": "Kikotsu",
         "datasources": [],
-        "description": "A registered robotic body in the fleet, identified by its model and serial, with capability and health metadata.",
-        "displayName": "Robot Descriptor",
+        "description": "A registered physical robot in the fleet, identified by hardware descriptor and operational status.",
+        "displayName": "Robot Unit",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1341,12 +1557,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capabilityTier": {
+          "autonomyLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AutonomyLevel",
+            "rid": "ri.Kikotsu.autonomyLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CapabilityTier",
-            "rid": "ri.Kikotsu.capabilityTier",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Kikotsu.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1413,48 +1641,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
+          "hardwareDescriptor": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.Kikotsu.isOperational",
+            "displayName": "HardwareDescriptor",
+            "rid": "ri.Kikotsu.hardwareDescriptor",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHeartbeat": {
+          "lastTelemetryAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastHeartbeat",
-            "rid": "ri.Kikotsu.lastHeartbeat",
+            "displayName": "LastTelemetryAt",
+            "rid": "ri.Kikotsu.lastTelemetryAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modelCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModelCode",
-            "rid": "ri.Kikotsu.modelCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Kikotsu.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "serialNumber": {
+          "operationalStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SerialNumber",
-            "rid": "ri.Kikotsu.serialNumber",
+            "displayName": "OperationalStatus",
+            "rid": "ri.Kikotsu.operationalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Kikotsu.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UnitCode",
+            "rid": "ri.Kikotsu.unitCode",
             "status": {
               "type": "active"
             },
@@ -1495,7 +1747,7 @@
     "Seisaku": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1504,20 +1756,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "policies",
+          "apiName": "demonstrationEpisodes",
           "cardinality": "MANY",
-          "displayName": "policies",
-          "linkTypeRid": "ri.Seisaku.seisaku-trained-on.Shouwa",
+          "displayName": "demonstrationEpisodes",
+          "linkTypeRid": "ri.Seisaku.captured-from-session.Shouwa",
           "objectTypeApiName": "Shouwa",
           "status": "ACTIVE"
         },
         {
-          "apiName": "policy",
+          "apiName": "trainedPolicy",
           "cardinality": "ONE",
-          "displayName": "policy",
+          "displayName": "trainedPolicy",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JishuTenkan.jishu-tenkan-engages.Seisaku",
-          "objectTypeApiName": "JishuTenkan",
+          "linkTypeRid": "ri.Suishin.trained-from-episodes.Seisaku",
+          "objectTypeApiName": "Suishin",
           "status": "ACTIVE"
         }
       ],
@@ -1525,8 +1777,8 @@
         "aliases": [],
         "apiName": "Seisaku",
         "datasources": [],
-        "description": "A learned imitation/behavior-cloning policy produced by federated training over demonstration records.",
-        "displayName": "Policy Artifact",
+        "description": "A consent-bound trajectory recording captured from teleoperation, used as training data for policy learning.",
+        "displayName": "Demonstration Episode",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1535,12 +1787,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "algorithmFamily": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlgorithmFamily",
-            "rid": "ri.Seisaku.algorithmFamily",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Seisaku.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "captureTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CaptureTimestamp",
+            "rid": "ri.Seisaku.captureTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentBound": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ConsentBound",
+            "rid": "ri.Seisaku.consentBound",
             "status": {
               "type": "active"
             },
@@ -1583,6 +1859,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "episodeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EpisodeCode",
+            "rid": "ri.Seisaku.episodeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1607,36 +1895,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeployable": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDeployable",
-            "rid": "ri.Seisaku.isDeployable",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Seisaku.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trainedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "TrainedAt",
-            "rid": "ri.Seisaku.trainedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Seisaku.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trainingEpochs": {
+          "sourceSessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceSessionId",
+            "rid": "ri.Seisaku.sourceSessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trajectoryLength": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TrainingEpochs",
-            "rid": "ri.Seisaku.trainingEpochs",
+            "displayName": "TrajectoryLength",
+            "rid": "ri.Seisaku.trajectoryLength",
             "status": {
               "type": "active"
             },
@@ -1666,18 +1966,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationLoss": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ValidationLoss",
-            "rid": "ri.Seisaku.validationLoss",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Seisaku",
@@ -1689,7 +1977,7 @@
     "Senshitsu": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1698,20 +1986,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "assignedMissions",
           "cardinality": "MANY",
-          "displayName": "sessions",
-          "linkTypeRid": "ri.Senshitsu.kikotsu-operated-by.Kikotsu",
+          "displayName": "assignedMissions",
+          "linkTypeRid": "ri.Senshitsu.assigned-to-unit.Kikotsu",
           "objectTypeApiName": "Kikotsu",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceSession",
-          "cardinality": "ONE",
-          "displayName": "sourceSession",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Shouwa.shouwa-derived-from.Senshitsu",
-          "objectTypeApiName": "Shouwa",
           "status": "ACTIVE"
         }
       ],
@@ -1719,8 +1998,8 @@
         "aliases": [],
         "apiName": "Senshitsu",
         "datasources": [],
-        "description": "A live remote-control session binding an operator to a robot, with safety-gate state and duration tracking.",
-        "displayName": "Teleoperation Session",
+        "description": "A dispatched mission assignment linking a robot unit to a task objective with dispatch authorization.",
+        "displayName": "Mission Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1729,6 +2008,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Senshitsu.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletionTimestamp",
+            "rid": "ri.Senshitsu.completionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1741,24 +2044,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "dispatchAuthorized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.Senshitsu.egressPermitted",
+            "displayName": "DispatchAuthorized",
+            "rid": "ri.Senshitsu.dispatchAuthorized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endedAt": {
+          "dispatchTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EndedAt",
-            "rid": "ri.Senshitsu.endedAt",
+            "displayName": "DispatchTimestamp",
+            "rid": "ri.Senshitsu.dispatchTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Senshitsu.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1801,48 +2116,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorId": {
+          "missionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorId",
-            "rid": "ri.Senshitsu.operatorId",
+            "displayName": "MissionCode",
+            "rid": "ri.Senshitsu.missionCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "safetyGatePassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "SafetyGatePassed",
-            "rid": "ri.Senshitsu.safetyGatePassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionState": {
+          "objectiveDescription": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionState",
-            "rid": "ri.Senshitsu.sessionState",
+            "displayName": "ObjectiveDescription",
+            "rid": "ri.Senshitsu.objectiveDescription",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.Senshitsu.startedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Senshitsu.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Senshitsu.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1883,7 +2198,7 @@
     "Shouwa": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1892,19 +2207,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "demonstrations",
-          "cardinality": "MANY",
-          "displayName": "demonstrations",
-          "linkTypeRid": "ri.Shouwa.shouwa-derived-from.Senshitsu",
-          "objectTypeApiName": "Senshitsu",
+          "apiName": "operatedUnit",
+          "cardinality": "ONE",
+          "displayName": "operatedUnit",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Kikotsu.operated-by-session.Shouwa",
+          "objectTypeApiName": "Kikotsu",
           "status": "ACTIVE"
         },
         {
-          "apiName": "demonstration",
+          "apiName": "sourceSession",
           "cardinality": "ONE",
-          "displayName": "demonstration",
+          "displayName": "sourceSession",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Seisaku.seisaku-trained-on.Shouwa",
+          "linkTypeRid": "ri.Seisaku.captured-from-session.Shouwa",
           "objectTypeApiName": "Seisaku",
           "status": "ACTIVE"
         }
@@ -1913,8 +2229,8 @@
         "aliases": [],
         "apiName": "Shouwa",
         "datasources": [],
-        "description": "A consent-bound trajectory capture from a teleoperation session, used as training data for policy learning.",
-        "displayName": "Demonstration Record",
+        "description": "A live or archived teleoperation session where an operator remotely guides a robot through a mission.",
+        "displayName": "Teleoperation Session",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1923,24 +2239,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capturedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CapturedAt",
-            "rid": "ri.Shouwa.capturedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentGranted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ConsentGranted",
-            "rid": "ri.Shouwa.consentGranted",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Shouwa.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2007,36 +2311,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qualityScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "QualityScore",
-            "rid": "ri.Shouwa.qualityScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceSessionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceSessionId",
-            "rid": "ri.Shouwa.sourceSessionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Shouwa.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trajectoryLength": {
+          "operatorSignature": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TrajectoryLength",
-            "rid": "ri.Shouwa.trajectoryLength",
+            "displayName": "OperatorSignature",
+            "rid": "ri.Shouwa.operatorSignature",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Shouwa.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "safetyInterlockActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SafetyInterlockActive",
+            "rid": "ri.Shouwa.safetyInterlockActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionCode",
+            "rid": "ri.Shouwa.sessionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionEndedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SessionEndedAt",
+            "rid": "ri.Shouwa.sessionEndedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStartedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SessionStartedAt",
+            "rid": "ri.Shouwa.sessionStartedAt",
             "status": {
               "type": "active"
             },
@@ -2077,7 +2429,7 @@
     "Suishin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2086,11 +2438,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "missions",
+          "apiName": "sourceEpisodes",
           "cardinality": "MANY",
-          "displayName": "missions",
-          "linkTypeRid": "ri.Suishin.suishin-assigned-to.Kikotsu",
-          "objectTypeApiName": "Kikotsu",
+          "displayName": "sourceEpisodes",
+          "linkTypeRid": "ri.Suishin.trained-from-episodes.Seisaku",
+          "objectTypeApiName": "Seisaku",
           "status": "ACTIVE"
         }
       ],
@@ -2098,8 +2450,8 @@
         "aliases": [],
         "apiName": "Suishin",
         "datasources": [],
-        "description": "A dispatched mission assignment linking a robot to a task objective with priority and deadline constraints.",
-        "displayName": "Mission Dispatch",
+        "description": "A trained imitation-learning policy artifact derived from demonstration episodes, ready for supervised autonomy hand-off.",
+        "displayName": "Policy Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2108,36 +2460,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Suishin.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.Suishin.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deadline": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "Deadline",
-            "rid": "ri.Suishin.deadline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dispatchedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DispatchedAt",
-            "rid": "ri.Suishin.dispatchedAt",
             "status": {
               "type": "active"
             },
@@ -2192,36 +2532,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDispatched": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsDispatched",
-            "rid": "ri.Suishin.isDispatched",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "missionType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MissionType",
-            "rid": "ri.Suishin.missionType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Suishin.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priority": {
+          "policyCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyCode",
+            "rid": "ri.Suishin.policyCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "readyForHandoff": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ReadyForHandoff",
+            "rid": "ri.Suishin.readyForHandoff",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Suishin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trainedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TrainedAt",
+            "rid": "ri.Suishin.trainedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trainingEpochs": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "Priority",
-            "rid": "ri.Suishin.priority",
+            "displayName": "TrainingEpochs",
+            "rid": "ri.Suishin.trainingEpochs",
             "status": {
               "type": "active"
             },
@@ -2251,6 +2627,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "validationScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ValidationScore",
+            "rid": "ri.Suishin.validationScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Suishin",
@@ -2258,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tazunaFleetTeleopGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tazunaFleetTeleopGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tazuna-fleet-teleop-to-repository-anchor.Kikotsu",
+          "objectTypeApiName": "Kikotsu",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tazunaFleetTeleopDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tazunaFleetTeleopDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tazuna-fleet-teleop-to-canonical-parent.Kikotsu",
+          "objectTypeApiName": "Kikotsu",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTazuna",
-    "description": "Ontology for remote-robotics fleet management, teleoperation sessions, demonstration capture, and supervised autonomy hand-off governed by the Tazuna reins metaphor.",
+    "description": "Remote-robotics fleet operation, teleoperation control plane, and demonstration-to-autonomy learning loop for the Tazuna (手綱) system.",
     "displayName": "Tazuna Fleet Teleoperation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tazuna-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
