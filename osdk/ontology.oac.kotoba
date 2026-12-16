@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-tazuna")
   (:iri-base "https://itonami.cloud/ns/tazuna-fleet-teleop#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :tazuna-fleet-teleop/Kikotsu
     (:extends [:kotoba/Resource])
-    (:implements [:tazuna-fleet-teleop/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tazuna-fleet-teleop/entityId)
-    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/modelCode :tazuna-fleet-teleop/serialNumber :tazuna-fleet-teleop/capabilityTier :tazuna-fleet-teleop/isOperational :tazuna-fleet-teleop/lastHeartbeat])
-    (:invariant "Every Kikotsu must have a unique serialNumber and a valid capabilityTier before being eligible for mission dispatch.")
-    (:meaning "governor"))
+    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/unitCode :tazuna-fleet-teleop/hardwareDescriptor :tazuna-fleet-teleop/operationalStatus :tazuna-fleet-teleop/lastTelemetryAt :tazuna-fleet-teleop/autonomyLevel])
+    (:invariant "Every Senshitsu dispatch must reference a Kikotsu with operationalStatus equal to ACTIVE.")
+    (:meaning "Enforces that only registered Kikotsu units with valid hardware descriptors may receive mission dispatches."))
 
   (class :tazuna-fleet-teleop/Senshitsu
     (:extends [:kotoba/Resource])
-    (:implements [:tazuna-fleet-teleop/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tazuna-fleet-teleop/entityId)
-    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/operatorId :tazuna-fleet-teleop/sessionState :tazuna-fleet-teleop/startedAt :tazuna-fleet-teleop/endedAt :tazuna-fleet-teleop/safetyGatePassed])
-    (:invariant "A Senshitsu cannot transition to active state unless safetyGatePassed is true and the operator identity is member-signed.")
-    (:meaning "method"))
+    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/missionCode :tazuna-fleet-teleop/objectiveDescription :tazuna-fleet-teleop/dispatchTimestamp :tazuna-fleet-teleop/completionTimestamp :tazuna-fleet-teleop/dispatchAuthorized])
+    (:invariant "Shouwa.safetyInterlockActive must be true and operatorSignature must be non-empty at session start.")
+    (:meaning "Guarantees that no teleoperation session proceeds without an active safety interlock and valid operator signature."))
 
   (class :tazuna-fleet-teleop/Shouwa
     (:extends [:kotoba/Resource])
-    (:implements [:tazuna-fleet-teleop/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tazuna-fleet-teleop/entityId)
-    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/sourceSessionId :tazuna-fleet-teleop/trajectoryLength :tazuna-fleet-teleop/consentGranted :tazuna-fleet-teleop/capturedAt :tazuna-fleet-teleop/qualityScore])
-    (:invariant "A Shouwa is only eligible for Seisaku training if consentGranted is true and capturedAt is within the retention window.")
-    (:meaning "invariant"))
+    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/sessionCode :tazuna-fleet-teleop/operatorSignature :tazuna-fleet-teleop/sessionStartedAt :tazuna-fleet-teleop/sessionEndedAt :tazuna-fleet-teleop/safetyInterlockActive])
+    (:invariant "Seisaku.consentBound must be true and sourceSessionId must reference an existing Shouwa.")
+    (:meaning "Prevents demonstration capture without explicit operator consent binding to the source session."))
 
   (class :tazuna-fleet-teleop/Seisaku
     (:extends [:kotoba/Resource])
-    (:implements [:tazuna-fleet-teleop/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tazuna-fleet-teleop/entityId)
-    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/algorithmFamily :tazuna-fleet-teleop/trainingEpochs :tazuna-fleet-teleop/validationLoss :tazuna-fleet-teleop/isDeployable :tazuna-fleet-teleop/trainedAt])
-    (:invariant "A Seisaku cannot be used for JishuTenkan unless isDeployable is true and validationLoss is below the configured threshold.")
-    (:meaning "gate"))
-
-  (class :tazuna-fleet-teleop/JishuTenkan
-    (:extends [:kotoba/Resource])
-    (:implements [:tazuna-fleet-teleop/DomainGovernedArtifact])
-    (:primary-key :tazuna-fleet-teleop/entityId)
-    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/policyId :tazuna-fleet-teleop/robotId :tazuna-fleet-teleop/handoffState :tazuna-fleet-teleop/supervisorSignature :tazuna-fleet-teleop/executedAt])
-    (:invariant "A JishuTenkan in executed state must carry a valid supervisorSignature and must reference a robot with isOperational set to true.")
-    (:meaning "governor"))
+    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/episodeCode :tazuna-fleet-teleop/consentBound :tazuna-fleet-teleop/trajectoryLength :tazuna-fleet-teleop/captureTimestamp :tazuna-fleet-teleop/sourceSessionId])
+    (:invariant "JishuTenkan can only be created when the referenced Suishin has readyForHandoff true and validationScore above threshold.")
+    (:meaning "Blocks autonomy handoff unless the policy artifact has passed validation with minimum score threshold."))
 
   (class :tazuna-fleet-teleop/Suishin
     (:extends [:kotoba/Resource])
-    (:implements [:tazuna-fleet-teleop/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tazuna-fleet-teleop/entityId)
-    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/missionType :tazuna-fleet-teleop/priority :tazuna-fleet-teleop/deadline :tazuna-fleet-teleop/isDispatched :tazuna-fleet-teleop/dispatchedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A dispatched mission assignment linking a robot to a task objective with priority and deadline constraints."))
+    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/policyCode :tazuna-fleet-teleop/trainingEpochs :tazuna-fleet-teleop/validationScore :tazuna-fleet-teleop/trainedAt :tazuna-fleet-teleop/readyForHandoff])
+    (:invariant "JishuTenkan.supervisedBy must be non-empty and handoffTimestamp must precede any subsequent Kikotsu autonomyLevel increment.")
+    (:meaning "Ensures every autonomy handoff is cryptographically signed and timestamped for full auditability."))
 
-  (relation :tazuna-fleet-teleop/kikotsuOperatedBy
+  (class :tazuna-fleet-teleop/JishuTenkan
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tazuna-fleet-teleop/entityId)
+    (:required [:tazuna-fleet-teleop/entityId :tazuna-fleet-teleop/handoffCode :tazuna-fleet-teleop/handoffTimestamp :tazuna-fleet-teleop/supervisedBy :tazuna-fleet-teleop/handoffSuccessful :tazuna-fleet-teleop/postHandoffStability])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governed record of supervised autonomy transition from teleoperation to learned policy execution."))
+
+  (relation :tazuna-fleet-teleop/assignedToUnit
     (:from :tazuna-fleet-teleop/Senshitsu)
     (:to :tazuna-fleet-teleop/Kikotsu)
     (:foreign-key :tazuna-fleet-teleop/entityId))
 
-  (relation :tazuna-fleet-teleop/shouwaDerivedFrom
-    (:from :tazuna-fleet-teleop/Shouwa)
-    (:to :tazuna-fleet-teleop/Senshitsu)
+  (relation :tazuna-fleet-teleop/operatedBySession
+    (:from :tazuna-fleet-teleop/Kikotsu)
+    (:to :tazuna-fleet-teleop/Shouwa)
     (:foreign-key :tazuna-fleet-teleop/entityId))
 
-  (relation :tazuna-fleet-teleop/seisakuTrainedOn
+  (relation :tazuna-fleet-teleop/capturedFromSession
     (:from :tazuna-fleet-teleop/Seisaku)
     (:to :tazuna-fleet-teleop/Shouwa)
     (:foreign-key :tazuna-fleet-teleop/entityId))
 
-  (relation :tazuna-fleet-teleop/jishuTenkanEngages
-    (:from :tazuna-fleet-teleop/JishuTenkan)
+  (relation :tazuna-fleet-teleop/trainedFromEpisodes
+    (:from :tazuna-fleet-teleop/Suishin)
     (:to :tazuna-fleet-teleop/Seisaku)
     (:foreign-key :tazuna-fleet-teleop/entityId))
 
-  (relation :tazuna-fleet-teleop/suishinAssignedTo
-    (:from :tazuna-fleet-teleop/Suishin)
+  (relation :tazuna-fleet-teleop/handoffForUnit
+    (:from :tazuna-fleet-teleop/JishuTenkan)
     (:to :tazuna-fleet-teleop/Kikotsu)
     (:foreign-key :tazuna-fleet-teleop/entityId))
+
+  (cross-relation :tazuna-fleet-teleop/tazunaFleetTeleopToRepositoryAnchor
+    (:from :tazuna-fleet-teleop/Kikotsu)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tazuna-fleet-teleop/repositoryAnchorId))
+
+  (cross-relation :tazuna-fleet-teleop/tazunaFleetTeleopToCanonicalParent
+    (:from :tazuna-fleet-teleop/Kikotsu)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tazuna-fleet-teleop/canonicalTargetId))
 
   (action :tazuna-fleet-teleop/register-kikotsu
     (:target :tazuna-fleet-teleop/Kikotsu)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new robotic body into the fleet registry with model, serial, and capability metadata."))
+    (:meaning "Register a new robot unit into the fleet with hardware descriptor and initial operational status."))
 
-  (action :tazuna-fleet-teleop/open-senshitsu
+  (action :tazuna-fleet-teleop/dispatch-suishin-mission
     (:target :tazuna-fleet-teleop/Senshitsu)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate a teleoperation session binding an operator to a robot, passing the safety gate check."))
+    (:meaning "Dispatch a mission to a registered robot unit with operator authorization and objective specification."))
 
-  (action :tazuna-fleet-teleop/capture-shouwa
+  (action :tazuna-fleet-teleop/open-shouwa-session
     (:target :tazuna-fleet-teleop/Shouwa)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a consent-bound demonstration trajectory from an active teleoperation session."))
+    (:meaning "Open a new teleoperation session binding an operator signature to a robot unit for remote guidance."))
 
-  (action :tazuna-fleet-teleop/train-seisaku
+  (action :tazuna-fleet-teleop/capture-seisaku-episode
     (:target :tazuna-fleet-teleop/Seisaku)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Launch a federated imitation-learning training run over approved demonstration records."))
+    (:meaning "Capture a consent-bound demonstration episode from an active teleoperation session trajectory."))
+
+  (action :tazuna-fleet-teleop/train-seisaku-policy
+    (:target :tazuna-fleet-teleop/Suishin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate imitation-learning training of a policy artifact from collected demonstration episodes."))
 
   (action :tazuna-fleet-teleop/execute-jishu-tenkan
     (:target :tazuna-fleet-teleop/JishuTenkan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Supervised transition of a robot from teleoperation to autonomous control using a validated policy."))
-
-  (action :tazuna-fleet-teleop/dispatch-suishin
-    (:target :tazuna-fleet-teleop/Suishin)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Assign and dispatch a mission to a registered robot with priority and deadline constraints."))
+    (:meaning "Execute a supervised autonomy handoff transitioning a robot from teleoperation to learned policy execution."))
 
 )

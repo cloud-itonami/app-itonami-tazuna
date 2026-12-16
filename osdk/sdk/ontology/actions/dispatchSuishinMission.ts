@@ -8,17 +8,35 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace trainSeisaku {
+export namespace dispatchSuishinMission {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    algorithmFamily: {
-      displayName: 'AlgorithmFamily';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    completionTimestamp: {
+      displayName: 'CompletionTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    dispatchAuthorized: {
+      displayName: 'DispatchAuthorized';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    dispatchTimestamp: {
+      displayName: 'DispatchTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,23 +65,29 @@ export namespace trainSeisaku {
       nullable: false;
       type: 'string';
     };
-    isDeployable: {
-      displayName: 'IsDeployable';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    trainedAt: {
-      displayName: 'TrainedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    trainingEpochs: {
-      displayName: 'TrainingEpochs';
+    missionCode: {
+      displayName: 'MissionCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    objectiveDescription: {
+      displayName: 'ObjectiveDescription';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,21 +101,21 @@ export namespace trainSeisaku {
       nullable: false;
       type: 'string';
     };
-    validationLoss: {
-      displayName: 'ValidationLoss';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Launch a federated imitation-learning training run over approved demonstration records.
+   * Dispatch a mission to a registered robot unit with operator authorization and objective specification.
    */
   export interface Params {
-    readonly algorithmFamily: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dispatchAuthorized?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly dispatchTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,84 +125,87 @@ export namespace trainSeisaku {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeployable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly missionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly trainedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly objectiveDescription: ActionParam.PrimitiveType<'string'>;
 
-    readonly trainingEpochs: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validationLoss: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Launch a federated imitation-learning training run over approved demonstration records.
+     * Dispatch a mission to a registered robot unit with operator authorization and objective specification.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: trainSeisaku.Params,
+      args: dispatchSuishinMission.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<trainSeisaku.Params>,
+      args: ReadonlyArray<dispatchSuishinMission.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Launch a federated imitation-learning training run over approved demonstration records.
+ * Dispatch a mission to a registered robot unit with operator authorization and objective specification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} algorithmFamily
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completionTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [dispatchAuthorized]
+ * @param {ActionParam.PrimitiveType<"timestamp">} dispatchTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeployable]
- * @param {ActionParam.PrimitiveType<"timestamp">} [trainedAt]
- * @param {ActionParam.PrimitiveType<"integer">} trainingEpochs
+ * @param {ActionParam.PrimitiveType<"string">} missionCode
+ * @param {ActionParam.PrimitiveType<"string">} objectiveDescription
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} validationLoss
  */
-export interface trainSeisaku extends ActionDefinition<trainSeisaku.Signatures> {
+export interface dispatchSuishinMission extends ActionDefinition<dispatchSuishinMission.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'trainSeisaku';
-    description: 'Launch a federated imitation-learning training run over approved demonstration records.';
-    displayName: 'Train Policy Artifact';
+    apiName: 'dispatchSuishinMission';
+    description: 'Dispatch a mission to a registered robot unit with operator authorization and objective specification.';
+    displayName: 'Dispatch Mission';
     modifiedEntities: {
-      Seisaku: {
+      Senshitsu: {
         created: true;
         modified: false;
       };
     };
-    parameters: trainSeisaku.ParamsDefinition;
-    rid: 'ri.action.train-seisaku';
+    parameters: dispatchSuishinMission.ParamsDefinition;
+    rid: 'ri.action.dispatch-suishin-mission';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'train-seisaku';
+    unsanitizedApiName: 'dispatch-suishin-mission';
 
-    signatures: trainSeisaku.Signatures;
+    signatures: dispatchSuishinMission.Signatures;
   };
-  apiName: 'trainSeisaku';
+  apiName: 'dispatchSuishinMission';
   type: 'action';
-  unsanitizedApiName: 'train-seisaku';
+  unsanitizedApiName: 'dispatch-suishin-mission';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const trainSeisaku: trainSeisaku = {
-  apiName: 'trainSeisaku',
+export const dispatchSuishinMission: dispatchSuishinMission = {
+  apiName: 'dispatchSuishinMission',
   type: 'action',
-  unsanitizedApiName: 'train-seisaku',
+  unsanitizedApiName: 'dispatch-suishin-mission',
   osdkMetadata: $osdkMetadata,
 };

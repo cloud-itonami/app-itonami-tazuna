@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Kikotsu } from './Kikotsu.js';
-import type { Shouwa } from './Shouwa.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,39 @@ import type {
 
 export namespace Senshitsu {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completionTimestamp'
     | 'createdAt'
+    | 'dispatchAuthorized'
+    | 'dispatchTimestamp'
     | 'egressPermitted'
-    | 'endedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorId'
-    | 'safetyGatePassed'
-    | 'sessionState'
-    | 'startedAt'
+    | 'missionCode'
+    | 'objectiveDescription'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessions: Kikotsu.ObjectSet;
-    readonly sourceSession: $SingleLinkAccessor<Shouwa>;
+    readonly assignedMissions: Kikotsu.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletionTimestamp'
+     */
+    readonly completionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +59,21 @@ export namespace Senshitsu {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'DispatchAuthorized'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly dispatchAuthorized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndedAt'
+     *   display name: 'DispatchTimestamp'
      */
-    readonly endedAt: $PropType['timestamp'] | undefined;
+    readonly dispatchTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +95,27 @@ export namespace Senshitsu {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'MissionCode'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly missionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyGatePassed'
+     *   display name: 'ObjectiveDescription'
      */
-    readonly safetyGatePassed: $PropType['boolean'] | undefined;
+    readonly objectiveDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +158,8 @@ export interface Senshitsu extends $ObjectTypeDefinition {
     strictProps: Senshitsu.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Senshitsu';
-    description: 'A live remote-control session binding an operator to a robot, with safety-gate state and duration tracking.';
-    displayName: 'Teleoperation Session';
+    description: 'A dispatched mission assignment linking a robot unit to a task objective with dispatch authorization.';
+    displayName: 'Mission Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +167,30 @@ export interface Senshitsu extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessions: $ObjectMetadata.Link<Kikotsu, true>;
-      sourceSession: $ObjectMetadata.Link<Shouwa, false>;
+      assignedMissions: $ObjectMetadata.Link<Kikotsu, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletionTimestamp'
+       */
+      completionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +200,21 @@ export interface Senshitsu extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'DispatchAuthorized'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      dispatchAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndedAt'
+       *   display name: 'DispatchTimestamp'
        */
-      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      dispatchTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +236,27 @@ export interface Senshitsu extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'MissionCode'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      missionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyGatePassed'
+       *   display name: 'ObjectiveDescription'
        */
-      safetyGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      objectiveDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionState'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

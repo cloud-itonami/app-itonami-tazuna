@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace openSenshitsu {
+export namespace captureSeisakuEpisode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    captureTimestamp: {
+      displayName: 'CaptureTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    consentBound: {
+      displayName: 'ConsentBound';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,14 +41,14 @@ export namespace openSenshitsu {
       nullable: false;
       type: 'boolean';
     };
-    endedAt: {
-      displayName: 'EndedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     entityId: {
       displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    episodeCode: {
+      displayName: 'EpisodeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,29 +65,29 @@ export namespace openSenshitsu {
       nullable: false;
       type: 'string';
     };
-    operatorId: {
-      displayName: 'OperatorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    safetyGatePassed: {
-      displayName: 'SafetyGatePassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    sessionState: {
-      displayName: 'SessionState';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceSessionId: {
+      displayName: 'SourceSessionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    trajectoryLength: {
+      displayName: 'TrajectoryLength';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace openSenshitsu {
   };
 
   /**
-   * Initiate a teleoperation session binding an operator to a robot, passing the safety gate check.
+   * Capture a consent-bound demonstration episode from an active teleoperation session trajectory.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly captureTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly consentBound: ActionParam.PrimitiveType<'boolean'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly episodeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly operatorId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly safetyGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionState: ActionParam.PrimitiveType<'string'>;
+    readonly sourceSessionId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly trajectoryLength: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace openSenshitsu {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a teleoperation session binding an operator to a robot, passing the safety gate check.
+     * Capture a consent-bound demonstration episode from an active teleoperation session trajectory.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: openSenshitsu.Params,
+      args: captureSeisakuEpisode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<openSenshitsu.Params>,
+      args: ReadonlyArray<captureSeisakuEpisode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Initiate a teleoperation session binding an operator to a robot, passing the safety gate check.
+ * Capture a consent-bound demonstration episode from an active teleoperation session trajectory.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [captureTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} consentBound
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [endedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} episodeCode
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} operatorId
- * @param {ActionParam.PrimitiveType<"boolean">} [safetyGatePassed]
- * @param {ActionParam.PrimitiveType<"string">} sessionState
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceSessionId]
+ * @param {ActionParam.PrimitiveType<"integer">} trajectoryLength
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface openSenshitsu extends ActionDefinition<openSenshitsu.Signatures> {
+export interface captureSeisakuEpisode extends ActionDefinition<captureSeisakuEpisode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'openSenshitsu';
-    description: 'Initiate a teleoperation session binding an operator to a robot, passing the safety gate check.';
-    displayName: 'Open Teleoperation Session';
+    apiName: 'captureSeisakuEpisode';
+    description: 'Capture a consent-bound demonstration episode from an active teleoperation session trajectory.';
+    displayName: 'Capture Demonstration';
     modifiedEntities: {
-      Senshitsu: {
+      Seisaku: {
         created: true;
         modified: false;
       };
     };
-    parameters: openSenshitsu.ParamsDefinition;
-    rid: 'ri.action.open-senshitsu';
+    parameters: captureSeisakuEpisode.ParamsDefinition;
+    rid: 'ri.action.capture-seisaku-episode';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'open-senshitsu';
+    unsanitizedApiName: 'capture-seisaku-episode';
 
-    signatures: openSenshitsu.Signatures;
+    signatures: captureSeisakuEpisode.Signatures;
   };
-  apiName: 'openSenshitsu';
+  apiName: 'captureSeisakuEpisode';
   type: 'action';
-  unsanitizedApiName: 'open-senshitsu';
+  unsanitizedApiName: 'capture-seisaku-episode';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const openSenshitsu: openSenshitsu = {
-  apiName: 'openSenshitsu',
+export const captureSeisakuEpisode: captureSeisakuEpisode = {
+  apiName: 'captureSeisakuEpisode',
   type: 'action',
-  unsanitizedApiName: 'open-senshitsu',
+  unsanitizedApiName: 'capture-seisaku-episode',
   osdkMetadata: $osdkMetadata,
 };

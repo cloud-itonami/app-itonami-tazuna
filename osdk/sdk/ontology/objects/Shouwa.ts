@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Senshitsu } from './Senshitsu.js';
+import type { Kikotsu } from './Kikotsu.js';
 import type { Seisaku } from './Seisaku.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,37 +18,34 @@ import type {
 
 export namespace Shouwa {
   export type PropertyKeys =
-    | 'capturedAt'
-    | 'consentGranted'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'qualityScore'
-    | 'sourceSessionId'
-    | 'trajectoryLength'
+    | 'ontologyVerificationState'
+    | 'operatorSignature'
+    | 'repositoryAnchorId'
+    | 'safetyInterlockActive'
+    | 'sessionCode'
+    | 'sessionEndedAt'
+    | 'sessionStartedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly demonstration: $SingleLinkAccessor<Seisaku>;
-    readonly demonstrations: Senshitsu.ObjectSet;
+    readonly operatedUnit: $SingleLinkAccessor<Kikotsu>;
+    readonly sourceSession: $SingleLinkAccessor<Seisaku>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentGranted'
-     */
-    readonly consentGranted: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +79,45 @@ export namespace Shouwa {
     /**
      *   property status: active
      *
-     *   display name: 'QualityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly qualityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceSessionId'
+     *   display name: 'OperatorSignature'
      */
-    readonly sourceSessionId: $PropType['string'] | undefined;
+    readonly operatorSignature: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrajectoryLength'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trajectoryLength: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SafetyInterlockActive'
+     */
+    readonly safetyInterlockActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionCode'
+     */
+    readonly sessionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionEndedAt'
+     */
+    readonly sessionEndedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionStartedAt'
+     */
+    readonly sessionStartedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface Shouwa extends $ObjectTypeDefinition {
     strictProps: Shouwa.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Shouwa';
-    description: 'A consent-bound trajectory capture from a teleoperation session, used as training data for policy learning.';
-    displayName: 'Demonstration Record';
+    description: 'A live or archived teleoperation session where an operator remotely guides a robot through a mission.';
+    displayName: 'Teleoperation Session';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +169,14 @@ export interface Shouwa extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      demonstration: $ObjectMetadata.Link<Seisaku, false>;
-      demonstrations: $ObjectMetadata.Link<Senshitsu, true>;
+      operatedUnit: $ObjectMetadata.Link<Kikotsu, false>;
+      sourceSession: $ObjectMetadata.Link<Seisaku, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,9 @@ export interface Shouwa extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentGranted'
-       */
-      consentGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +221,45 @@ export interface Shouwa extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QualityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      qualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceSessionId'
+       *   display name: 'OperatorSignature'
        */
-      sourceSessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      operatorSignature: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrajectoryLength'
+       *   display name: 'RepositoryAnchorId'
        */
-      trajectoryLength: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SafetyInterlockActive'
+       */
+      safetyInterlockActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionCode'
+       */
+      sessionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionEndedAt'
+       */
+      sessionEndedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionStartedAt'
+       */
+      sessionStartedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

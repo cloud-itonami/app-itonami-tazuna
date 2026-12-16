@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Senshitsu } from './Senshitsu.js';
-import type { Suishin } from './Suishin.js';
+import type { Shouwa } from './Shouwa.js';
+import type { JishuTenkan } from './JishuTenkan.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +21,43 @@ import type {
 
 export namespace Kikotsu {
   export type PropertyKeys =
-    | 'capabilityTier'
+    | 'autonomyLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastHeartbeat'
-    | 'modelCode'
-    | 'serialNumber'
+    | 'hardwareDescriptor'
+    | 'lastTelemetryAt'
+    | 'ontologyVerificationState'
+    | 'operationalStatus'
+    | 'repositoryAnchorId'
+    | 'unitCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly robot: $SingleLinkAccessor<Senshitsu>;
-    readonly robotRef5: $SingleLinkAccessor<Suishin>;
+    readonly assignedUnit: $SingleLinkAccessor<Senshitsu>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly handoffUnit: $SingleLinkAccessor<JishuTenkan>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly teleopSessions: Shouwa.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityTier'
+     *   display name: 'AutonomyLevel'
      */
-    readonly capabilityTier: $PropType['string'] | undefined;
+    readonly autonomyLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +91,39 @@ export namespace Kikotsu {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'HardwareDescriptor'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly hardwareDescriptor: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeat'
+     *   display name: 'LastTelemetryAt'
      */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    readonly lastTelemetryAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModelCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly modelCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SerialNumber'
+     *   display name: 'OperationalStatus'
      */
-    readonly serialNumber: $PropType['string'] | undefined;
+    readonly operationalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitCode'
+     */
+    readonly unitCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +166,8 @@ export interface Kikotsu extends $ObjectTypeDefinition {
     strictProps: Kikotsu.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Kikotsu';
-    description: 'A registered robotic body in the fleet, identified by its model and serial, with capability and health metadata.';
-    displayName: 'Robot Descriptor';
+    description: 'A registered physical robot in the fleet, identified by hardware descriptor and operational status.';
+    displayName: 'Robot Unit';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +175,17 @@ export interface Kikotsu extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      robot: $ObjectMetadata.Link<Senshitsu, false>;
-      robotRef5: $ObjectMetadata.Link<Suishin, false>;
+      assignedUnit: $ObjectMetadata.Link<Senshitsu, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      handoffUnit: $ObjectMetadata.Link<JishuTenkan, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      teleopSessions: $ObjectMetadata.Link<Shouwa, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +194,15 @@ export interface Kikotsu extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityTier'
+       *   display name: 'AutonomyLevel'
        */
-      capabilityTier: $PropertyDef<'string', 'nullable', 'single'>;
+      autonomyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +236,39 @@ export interface Kikotsu extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'HardwareDescriptor'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hardwareDescriptor: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeat'
+       *   display name: 'LastTelemetryAt'
        */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastTelemetryAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModelCode'
+       *   display name: 'OntologyVerificationState'
        */
-      modelCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SerialNumber'
+       *   display name: 'OperationalStatus'
        */
-      serialNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitCode'
+       */
+      unitCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

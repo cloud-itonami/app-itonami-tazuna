@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Seisaku } from './Seisaku.js';
+import type { Kikotsu } from './Kikotsu.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace JishuTenkan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handoffState'
-    | 'policyId'
-    | 'robotId'
-    | 'supervisorSignature'
+    | 'handoffCode'
+    | 'handoffSuccessful'
+    | 'handoffTimestamp'
+    | 'ontologyVerificationState'
+    | 'postHandoffStability'
+    | 'repositoryAnchorId'
+    | 'supervisedBy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly handoffs: Seisaku.ObjectSet;
+    readonly handoffRecords: Kikotsu.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +65,6 @@ export namespace JishuTenkan {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAt'
-     */
-    readonly executedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +77,45 @@ export namespace JishuTenkan {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffState'
+     *   display name: 'HandoffCode'
      */
-    readonly handoffState: $PropType['string'] | undefined;
+    readonly handoffCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'HandoffSuccessful'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly handoffSuccessful: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'HandoffTimestamp'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly handoffTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupervisorSignature'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly supervisorSignature: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostHandoffStability'
+     */
+    readonly postHandoffStability: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupervisedBy'
+     */
+    readonly supervisedBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface JishuTenkan extends $ObjectTypeDefinition {
     strictProps: JishuTenkan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JishuTenkan';
-    description: 'A supervised transition event from teleoperation to autonomous operation, gated by policy readiness and safety checks.';
-    displayName: 'Autonomy Handoff';
+    description: 'A governed record of supervised autonomy transition from teleoperation to learned policy execution.';
+    displayName: 'Autonomy Handoff Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +167,24 @@ export interface JishuTenkan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      handoffs: $ObjectMetadata.Link<Seisaku, true>;
+      handoffRecords: $ObjectMetadata.Link<Kikotsu, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +206,6 @@ export interface JishuTenkan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAt'
-       */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +218,45 @@ export interface JishuTenkan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffState'
+       *   display name: 'HandoffCode'
        */
-      handoffState: $PropertyDef<'string', 'nullable', 'single'>;
+      handoffCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'HandoffSuccessful'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      handoffSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'HandoffTimestamp'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      handoffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupervisorSignature'
+       *   display name: 'OntologyVerificationState'
        */
-      supervisorSignature: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostHandoffStability'
+       */
+      postHandoffStability: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupervisedBy'
+       */
+      supervisedBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
